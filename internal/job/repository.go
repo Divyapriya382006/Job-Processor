@@ -31,7 +31,7 @@ func(r *Repository)Save(j Job)error{
 	return nil
 }
 
-func (r *Repository)RetriveByID (id string) (Job,error){
+func (r *Repository)RetriveByID(id string) (Job,error){
 	r.mu.RLock()
 	defer r.mu.RUnlock()
 
@@ -55,4 +55,13 @@ func (r *Repository)Update(j Job)error{
 	return nil
 }
 
-// Retrieves all jobs
+func (r *Repository)RetrieveAll()[]Job{
+	r.mu.RLock()
+	defer r.mu.RUnlock()
+
+	jobs:=make([]Job,0,len(r.jobs))
+	for _,j:=range r.jobs{
+		jobs=append(jobs,j)
+	}
+	return jobs
+}
